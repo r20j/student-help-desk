@@ -1,0 +1,276 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* FIX: Add padding-top for fixed navbar */
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1d2671, #c33764);
+  color: white;
+  overflow-x: hidden;
+  padding-top: 80px !important; /* NAVBAR FIX - ADD THIS LINE */
+}
+
+/* Navbar - Make it fixed */
+.navbar {
+  backdrop-filter: blur(15px);
+  background: rgba(0, 0, 0, 0.5) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 15px 0;
+  position: fixed !important; /* ADD THIS */
+  top: 0 !important; /* ADD THIS */
+  width: 100% !important; /* ADD THIS */
+  z-index: 1000 !important; /* ADD THIS */
+}
+
+.navbar-brand {
+  font-size: 1.8rem;
+  background: linear-gradient(45deg, #ff416c, #ff4b2b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}
+
+/* Hero section - Adjust height for fixed navbar */
+.hero {
+  min-height: calc(100vh - 80px); /* ADJUSTED for navbar */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  margin-top: 0 !important; /* ADD THIS */
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+  text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.hero p {
+  opacity: 0.9;
+  font-size: 1.2rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Glass cards */
+.glass-card {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  padding: 30px;
+  color: white;
+  transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  height: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.glass-card:hover {
+  transform: translateY(-15px) scale(1.05);
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.glass-card h4 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Buttons */
+.btn-custom {
+  background: linear-gradient(45deg, #ff416c, #ff4b2b);
+  border: none;
+  padding: 12px 30px;
+  border-radius: 30px;
+  color: white;
+  transition: 0.3s;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.btn-custom:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(255, 65, 108, 0.3);
+  color: white;
+}
+
+/* Pages container - ADD PADDING FOR FIXED NAVBAR */
+.page-section {
+  display: none;
+  animation: fadeIn 0.5s ease;
+  min-height: calc(100vh - 80px); /* ADJUSTED */
+  padding-top: 40px; /* ADD THIS */
+}
+
+.page-section.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Form styles */
+.form-control {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+}
+
+.form-control:focus {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: white;
+  box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.1);
+}
+
+.form-control::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* File upload custom */
+.custom-file-upload {
+  display: inline-block;
+  padding: 12px 25px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+}
+
+.custom-file-upload:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Alert messages */
+.alert {
+  backdrop-filter: blur(10px);
+  border: none;
+  border-radius: 10px;
+}
+
+/* File list */
+.file-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.file-item {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 10px;
+  transition: 0.3s;
+}
+
+.file-item:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Login form specific styling */
+#login .glass-card {
+  margin-top: 30px; /* Extra spacing for login */
+}
+
+/* Back button styling */
+a[onclick*="showSection"] {
+  color: rgba(255, 255, 255, 0.8) !important;
+  text-decoration: none;
+  transition: 0.3s;
+  display: inline-block;
+  margin-top: 20px;
+}
+
+a[onclick*="showSection"]:hover {
+  color: white !important;
+  transform: translateX(-5px);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  body {
+    padding-top: 70px !important; /* Smaller padding for mobile */
+  }
+  
+  .navbar {
+    padding: 10px 0;
+  }
+  
+  .hero {
+    min-height: calc(100vh - 70px);
+    padding: 20px 15px;
+  }
+  
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+  
+  .page-section {
+    min-height: calc(100vh - 70px);
+    padding-top: 20px;
+  }
+  
+  .glass-card {
+    padding: 20px;
+  }
+  
+  .glass-card h4 {
+    font-size: 1.3rem;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 576px) {
+  body {
+    padding-top: 65px !important;
+  }
+  
+  .hero h1 {
+    font-size: 2rem;
+  }
+  
+  .hero p {
+    font-size: 1rem;
+  }
+  
+  .btn-custom {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+}

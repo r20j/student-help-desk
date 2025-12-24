@@ -1,0 +1,129 @@
+[
+  {
+    "id": 1,
+    "title": "......",
+    "question": ".........",
+    "email": "anonymous@student.com",
+    "subject": "",
+    "status": "pending",
+    "answers": [],
+    "created_at": "2025-12-24 17:42:36",
+    "updated_at": "2025-12-24 17:42:36"
+  },
+  {
+    "id": 2,
+    "title": "1234",
+    "question": "1234",
+    "student_email": "anonymous@student.com",
+    "student_name": "anonymous",
+    "subject": "",
+    "status": "answered",
+    "is_ai_answered": true,
+    "ai_provider": "Local Assistant",
+    "ai_model": "fallback-v1",
+    "answers": [
+      {
+        "id": 1,
+        "answer": "**Study Guidance:**\n\n1234\n\n\u2705 **Approach:**\n\u2022 Break into manageable parts\n\u2022 Set study goals\n\u2022 Use multiple resources\n\u2022 Test your understanding\n\u2022 Review regularly\n\n\ud83d\udcc8 *Track your progress for motivation.*",
+        "answered_by": "Educational Assistant",
+        "answered_at": "2025-12-24 19:01:33",
+        "is_ai_generated": true,
+        "ai_metadata": {
+          "model": "fallback-v1",
+          "tokens": 0,
+          "is_real_ai": false
+        },
+        "upvotes": 3
+      }
+    ],
+    "created_at": "2025-12-24 19:01:33",
+    "updated_at": "2025-12-24 19:01:33"
+  },
+  {
+    "id": 3,
+    "title": "quadratic",
+    "question": "How to solve quadratic equations using the quadratic formula?\"",
+    "student_email": "vanityagi125@gmail.com",
+    "student_name": "vanityagi125",
+    "subject": "mathematics",
+    "status": "answered",
+    "is_ai_answered": true,
+    "ai_provider": "Local Assistant",
+    "ai_model": "fallback-v1",
+    "answers": [
+      {
+        "id": 1,
+        "answer": "**Mathematical Solution for:** 'How to solve quadratic equations using the quadratic formula?\"'\n\n\ud83d\udd39 **Step 1:** Identify known values\n\ud83d\udd39 **Step 2:** Choose appropriate formula\n\ud83d\udd39 **Step 3:** Solve step-by-step\n\ud83d\udd39 **Step 4:** Verify answer\n\n\ud83d\udca1 *Tip: Practice similar problems to master this concept.*",
+        "answered_by": "Educational Assistant",
+        "answered_at": "2025-12-24 19:03:33",
+        "is_ai_generated": true,
+        "ai_metadata": {
+          "model": "fallback-v1",
+          "tokens": 0,
+          "is_real_ai": false
+        },
+        "upvotes": 1
+      }
+    ],
+    "created_at": "2025-12-24 19:03:33",
+    "updated_at": "2025-12-24 19:03:33"
+  },
+  {
+    "id": 4,
+    "title": "cse",
+    "question": "Why do we use pointers in C? Explain with an example.",
+    "student_email": "vanityagi125@gmail.com",
+    "student_name": "vanityagi125",
+    "subject": "programming",
+    "status": "answered",
+    "is_ai_answered": true,
+    "ai_provider": "Local Assistant",
+    "ai_model": "fallback-v1",
+    "answers": [
+      {
+        "id": 1,
+        "answer": "**Coding Solution:**\n\n\ud83d\udcbb Problem: Why do we use pointers in C? Explain with an example.\n\n\u2705 **Algorithm:**\n1. Understand requirements\n2. Plan logic/pseudocode\n3. Write code with comments\n4. Test with sample inputs\n5. Debug if needed\n\n\ud83d\udc1b *Use print statements for debugging.*",
+        "answered_by": "Educational Assistant",
+        "answered_at": "2025-12-24 19:11:30",
+        "is_ai_generated": true,
+        "ai_metadata": {
+          "model": "fallback-v1",
+          "tokens": 0,
+          "is_real_ai": false
+        },
+        "upvotes": 4
+      }
+    ],
+    "created_at": "2025-12-24 19:11:30",
+    "updated_at": "2025-12-24 19:11:30"
+  },
+  {
+    "id": 5,
+    "title": ".......",
+    "question": "What is the difference between RAM and ROM?",
+    "student_email": "vanityagi125@gmail.com",
+    "student_name": "vanityagi125",
+    "subject": "programming",
+    "status": "answered",
+    "is_ai_answered": true,
+    "ai_provider": "Local Assistant",
+    "ai_model": "fallback-v1",
+    "answers": [
+      {
+        "id": 1,
+        "answer": "**Coding Solution:**\n\n\ud83d\udcbb Problem: What is the difference between RAM and ROM?\n\n\u2705 **Algorithm:**\n1. Understand requirements\n2. Plan logic/pseudocode\n3. Write code with comments\n4. Test with sample inputs\n5. Debug if needed\n\n\ud83d\udc1b *Use print statements for debugging.*",
+        "answered_by": "Educational Assistant",
+        "answered_at": "2025-12-24 19:13:44",
+        "is_ai_generated": true,
+        "ai_metadata": {
+          "model": "fallback-v1",
+          "tokens": 0,
+          "is_real_ai": false
+        },
+        "upvotes": 4
+      }
+    ],
+    "created_at": "2025-12-24 19:13:44",
+    "updated_at": "2025-12-24 19:13:44"
+  }
+]

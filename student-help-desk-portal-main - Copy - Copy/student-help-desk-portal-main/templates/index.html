@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Help Desk Portal</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../static/css/style.css">
+    
+    <style>
+        /* Additional styles */
+        body {
+            padding-top: 80px;
+        }
+        
+        .page-section {
+            min-height: calc(100vh - 80px);
+            padding: 40px 0;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff416c;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .file-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .answer-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid #ffc107;
+            border-radius: 8px;
+        }
+        
+        .status-badge {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#" onclick="showSection('home')">
+            <i class="fas fa-hands-helping me-2"></i>Student HelpDesk
+        </a>
+        
+        <div class="d-flex align-items-center">
+            <div class="dropdown me-3" id="notificationDropdown" style="display: none;">
+                <button class="btn btn-outline-light btn-sm position-relative" type="button" id="notificationBtn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge" id="notificationCount">0</span>
+                </button>
+            </div>
+            
+            <span class="me-3 text-light" id="userEmail"></span>
+            <button class="btn btn-outline-light btn-sm me-2" onclick="showSection('login')" id="loginBtn">
+                <i class="fas fa-sign-in-alt me-1"></i>Login
+            </button>
+            <button class="btn btn-custom btn-sm" onclick="showSection('signup')" id="signupBtn" style="display: none;">
+                <i class="fas fa-user-plus me-1"></i>Sign Up
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- ================= HOME ================= -->
+<section class="page-section active" id="home">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h1 class="display-4 fw-bold mb-4">Student Help Desk Portal</h1>
+            <p class="lead mb-5">Your one-stop solution for academic support, notes sharing, and doubt resolution</p>
+            
+            <div class="row g-4 justify-content-center mt-5">
+                <div class="col-lg-3 col-md-6">
+                    <div class="glass-card text-center" onclick="showSection('login')">
+                        <div class="file-icon">
+                            <i class="fas fa-sign-in-alt"></i>
+                        </div>
+                        <h4>Login</h4>
+                        <p class="small">Access your personalized dashboard</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="glass-card text-center" onclick="showSection('notes')">
+                        <div class="file-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h4>Notes</h4>
+                        <p class="small">Share and download study materials</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="glass-card text-center" onclick="showSection('doubts')">
+                        <div class="file-icon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <h4>Doubts</h4>
+                        <p class="small">Get your academic queries resolved</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="glass-card text-center" onclick="showSection('stats')">
+                        <div class="file-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4>Stats</h4>
+                        <p class="small">View platform statistics</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="glass-card mt-5">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h3>Get Started Today!</h3>
+                    <p>Join thousands of students who are already using our platform to enhance their learning experience.</p>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-custom" onclick="showSection('signup')">
+                            <i class="fas fa-user-plus me-2"></i>Create Account
+                        </button>
+                        <button class="btn btn-outline-light" onclick="showSection('login')">
+                            <i class="fas fa-sign-in-alt me-2"></i>Login
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center">
+                    <i class="fas fa-graduation-cap" style="font-size: 5rem; opacity: 0.8;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= LOGIN ================= -->
+<section class="page-section" id="login">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="glass-card p-4 p-md-5">
+                    <div class="text-center mb-4">
+                        <h2><i class="fas fa-sign-in-alt"></i> Login</h2>
+                        <p class="text-light">Welcome back! Please login to continue</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="loginEmail" placeholder="Enter your email">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" id="loginPassword" placeholder="Enter your password">
+                        <div class="form-text text-end">
+                            <a href="#" class="text-light" onclick="showForgotPassword()">Forgot Password?</a>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-custom w-100 mb-3" onclick="login()">
+                        <i class="fas fa-sign-in-alt me-2"></i>Login
+                    </button>
+                    
+                    <div class="text-center">
+                        <p class="mb-0">Don't have an account? 
+                            <a href="#" class="text-light fw-bold" onclick="showSection('signup')">Sign Up</a>
+                        </p>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <a href="#" class="text-decoration-none text-light" onclick="showSection('home')">
+                            <i class="fas fa-arrow-left me-1"></i> Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SIGNUP ================= -->
+<section class="page-section" id="signup">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="glass-card p-4 p-md-5">
+                    <div class="text-center mb-4">
+                        <h2><i class="fas fa-user-plus"></i> Create Account</h2>
+                        <p class="text-light">Join our community of learners</p>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="signupName" placeholder="Enter your full name">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="signupEmail" placeholder="Enter your email">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" id="signupPassword" placeholder="Create a strong password">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label">Confirm Password</label>
+                        <input type="password" class="form-control" id="signupConfirmPassword" placeholder="Confirm your password">
+                    </div>
+                    
+                    <button class="btn btn-custom w-100 mb-3" onclick="signup()">
+                        <i class="fas fa-user-plus me-2"></i>Create Account
+                    </button>
+                    
+                    <div class="text-center">
+                        <p class="mb-0">Already have an account? 
+                            <a href="#" class="text-light fw-bold" onclick="showSection('login')">Login</a>
+                        </p>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <a href="#" class="text-decoration-none text-light" onclick="showSection('home')">
+                            <i class="fas fa-arrow-left me-1"></i> Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= NOTES ================= -->
+<section class="page-section" id="notes">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h1><i class="fas fa-book-open me-2"></i> Notes Repository</h1>
+                <p class="lead">Upload and access study materials</p>
+            </div>
+            <button class="btn btn-custom" onclick="refreshNotes()">
+                <i class="fas fa-sync-alt me-2"></i>Refresh
+            </button>
+        </div>
+        
+        <div class="row">
+            <!-- Upload Section -->
+            <div class="col-lg-6 mb-4">
+                <div class="glass-card p-4 h-100">
+                    <h4 class="mb-4"><i class="fas fa-upload me-2"></i> Upload Notes</h4>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Select File</label>
+                        <input type="file" class="form-control" id="noteFile" accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png,.pptx">
+                        <div class="form-text">Supported: PDF, DOC, TXT, Images, PPT (Max: 16MB)</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Description (Optional)</label>
+                        <textarea class="form-control" id="noteDescription" rows="3" placeholder="Brief description of the notes..."></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Subject/Category</label>
+                        <select class="form-control" id="noteCategory">
+                            <option value="">Select Subject</option>
+                            <option value="mathematics">Mathematics</option>
+                            <option value="physics">Physics</option>
+                            <option value="chemistry">Chemistry</option>
+                            <option value="computer">Computer Science</option>
+                            <option value="english">English</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn btn-success w-100" onclick="uploadNote()" id="uploadBtn">
+                        <i class="fas fa-cloud-upload-alt me-2"></i>Upload Notes
+                    </button>
+                    
+                    <div class="progress mt-3" id="uploadProgress" style="display: none; height: 10px;">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Notes List Section -->
+            <div class="col-lg-6">
+                <div class="glass-card p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="mb-0"><i class="fas fa-folder-open me-2"></i> Available Notes</h4>
+                        <span class="badge bg-light text-dark" id="notesCount">0 files</span>
+                    </div>
+                    
+                    <div class="file-list" id="notesList" style="max-height: 400px; overflow-y: auto;">
+                        <div class="text-center py-5">
+                            <div class="spinner-border text-light" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <p class="mt-3">Loading notes...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-4">
+            <button class="btn btn-secondary" onclick="showSection('dashboard')">
+                <i class="fas fa-arrow-left me-1"></i> Back to Dashboard
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ================= DOUBTS ================= -->
+<section class="page-section" id="doubts">
+    <div class="container">
+        <div class="row">
+            <!-- Ask Doubt Section -->
+            <div class="col-lg-6 mb-4">
+                <div class="glass-card p-4 h-100">
+                    <h4 class="mb-4"><i class="fas fa-question-circle me-2"></i> Ask Your Doubt</h4>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Doubt Title</label>
+                        <input type="text" class="form-control" id="doubtTitle" placeholder="What's your doubt about?">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Describe your doubt</label>
+                        <textarea class="form-control" id="doubtText" rows="5" placeholder="Describe your doubt in detail..."></textarea>
+                        <div class="form-text">Be specific for better answers</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Subject</label>
+                        <select class="form-control" id="doubtSubject">
+                            <option value="">Select Subject</option>
+                            <option value="mathematics">Mathematics</option>
+                            <option value="physics">Physics</option>
+                            <option value="chemistry">Chemistry</option>
+                            <option value="programming">Programming</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn btn-warning w-100" onclick="submitDoubt()">
+                        <i class="fas fa-paper-plane me-2"></i>Submit Doubt
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Doubts List Section -->
+            <div class="col-lg-6">
+                <div class="glass-card p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="mb-0"><i class="fas fa-comments me-2"></i> Recent Doubts</h4>
+                        <span class="badge bg-light text-dark" id="doubtsCount">0 doubts</span>
+                    </div>
+                    
+                    <div id="doubtsList" style="max-height: 500px; overflow-y: auto;">
+                        <div class="text-center py-5">
+                            <div class="spinner-border text-light" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <p class="mt-3">Loading doubts...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-4">
+            <button class="btn btn-secondary" onclick="showSection('dashboard')">
+                <i class="fas fa-arrow-left me-1"></i> Back to Dashboard
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ================= DASHBOARD ================= -->
+<section class="page-section" id="dashboard">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h1 class="display-5 fw-bold mb-3">Welcome, <span id="userName">Student</span>! 🎉</h1>
+            <p class="lead">Your personalized academic support dashboard</p>
+        </div>
+        
+        <!-- Quick Stats -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-3">
+                <div class="glass-card text-center p-3">
+                    <i class="fas fa-book fa-2x mb-3"></i>
+                    <h3 id="statsNotes">0</h3>
+                    <p class="mb-0">Notes Uploaded</p>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="glass-card text-center p-3">
+                    <i class="fas fa-question-circle fa-2x mb-3"></i>
+                    <h3 id="statsDoubts">0</h3>
+                    <p class="mb-0">Doubts Asked</p>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="glass-card text-center p-3">
+                    <i class="fas fa-check-circle fa-2x mb-3"></i>
+                    <h3 id="statsResolved">0</h3>
+                    <p class="mb-0">Resolved</p>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="glass-card text-center p-3">
+                    <i class="fas fa-users fa-2x mb-3"></i>
+                    <h3 id="statsUsers">1</h3>
+                    <p class="mb-0">Active Users</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Dashboard Actions -->
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-4 col-md-6">
+                <div class="glass-card text-center p-4" onclick="showSection('notes')" style="cursor: pointer;">
+                    <div class="mb-3">
+                        <i class="fas fa-book fa-3x"></i>
+                    </div>
+                    <h4>My Notes</h4>
+                    <p>Upload and manage your study materials</p>
+                    <span class="badge bg-light text-dark">View</span>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="glass-card text-center p-4" onclick="showSection('doubts')" style="cursor: pointer;">
+                    <div class="mb-3">
+                        <i class="fas fa-question-circle fa-3x"></i>
+                    </div>
+                    <h4>My Doubts</h4>
+                    <p>Track your questions and answers</p>
+                    <span class="badge bg-light text-dark">View</span>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="glass-card text-center p-4" onclick="showSection('profile')" style="cursor: pointer;">
+                    <div class="mb-3">
+                        <i class="fas fa-user-circle fa-3x"></i>
+                    </div>
+                    <h4>Profile</h4>
+                    <p>Manage your account settings</p>
+                    <span class="badge bg-light text-dark">Edit</span>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="glass-card text-center p-4" onclick="showSection('help')" style="cursor: pointer;">
+                    <div class="mb-3">
+                        <i class="fas fa-life-ring fa-3x"></i>
+                    </div>
+                    <h4>Help Center</h4>
+                    <p>Get help and tutorials</p>
+                    <span class="badge bg-light text-dark">Learn</span>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="glass-card text-center p-4" onclick="showSection('settings')" style="cursor: pointer;">
+                    <div class="mb-3">
+                        <i class="fas fa-cog fa-3x"></i>
+                    </div>
+                    <h4>Settings</h4>
+                    <p>Customize your experience</p>
+                    <span class="badge bg-light text-dark">Configure</span>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="glass-card text-center p-4 bg-danger bg-opacity-25" onclick="logout()" style="cursor: pointer;">
+                    <div class="mb-3">
+                        <i class="fas fa-sign-out-alt fa-3x"></i>
+                    </div>
+                    <h4>Logout</h4>
+                    <p>Securely exit your session</p>
+                    <span class="badge bg-light text-dark">Exit</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recent Activity -->
+        <div class="glass-card mt-5">
+            <h4 class="mb-4"><i class="fas fa-history me-2"></i> Recent Activity</h4>
+            <div id="recentActivity">
+                <div class="text-center py-3">
+                    <p class="text-muted">No recent activity</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="page-section" id="stats">
+    <div class="container">
+        <div class="glass-card p-4">
+            <h2 class="mb-4"><i class="fas fa-chart-bar me-2"></i> Platform Statistics</h2>
+            
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <div class="p-3 bg-dark bg-opacity-25 rounded">
+                        <h5>Total Notes</h5>
+                        <h2 id="totalNotes">0</h2>
+                        <p class="mb-0">Study materials uploaded</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="p-3 bg-dark bg-opacity-25 rounded">
+                        <h5>Total Doubts</h5>
+                        <h2 id="totalDoubts">0</h2>
+                        <p class="mb-0">Questions asked</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="p-3 bg-dark bg-opacity-25 rounded">
+                        <h5>Resolved Doubts</h5>
+                        <h2 id="resolvedDoubts">0</h2>
+                        <p class="mb-0">Successfully answered</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="p-3 bg-dark bg-opacity-25 rounded">
+                        <h5>Active Users</h5>
+                        <h2 id="activeUsers">0</h2>
+                        <p class="mb-0">Currently using platform</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <button class="btn btn-secondary" onclick="showSection('home')">
+                    <i class="fas fa-arrow-left me-1"></i> Back to Home
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="text-center py-4 mt-5">
+    <div class="container">
+        <p class="mb-2">© 2024 Student Help Desk Portal. All rights reserved.</p>
+        <p class="text-muted small mb-0">Made with <i class="fas fa-heart text-danger"></i> for students worldwide</p>
+        <div class="mt-3">
+            <a href="#" class="text-light me-3" onclick="showSection('home')">Home</a>
+            <a href="#" class="text-light me-3" onclick="showSection('about')">About</a>
+            <a href="#" class="text-light me-3" onclick="showSection('contact')">Contact</a>
+            <a href="#" class="text-light" onclick="showSection('privacy')">Privacy</a>
+        </div>
+    </div>
+</footer>
+
+<!-- ================= TOAST FOR NOTIFICATIONS ================= -->
+<div class="toast-container position-fixed top-0 end-0 p-3">
+    <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header bg-dark text-white">
+            <strong class="me-auto" id="toastTitle">Notification</strong>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+        </div>
+        <div class="toast-body bg-secondary text-white" id="toastMessage">
+            Message goes here...
+        </div>
+    </div>
+</div>
+
+<!-- ================= SCRIPTS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Configuration
+    const API_BASE = 'http://localhost:5000/api';
+    let currentUser = null;
+    let notesData = [];
+    let doubtsData = [];
+    
+    // Toast Notification
+    const toastEl = document.getElementById('liveToast');
+    const toast = new bootstrap.Toast(toastEl);
+    
+    function showToast(title, message, type = 'info') {
+        document.getElementById('toastTitle').textContent = title;
+        document.getElementById('toastMessage').textContent = message;
+        
+        const header = toastEl.querySelector('.toast-header');
+        const body = toastEl.querySelector('.toast-body');
+        
+        if (type === 'success') {
+            header.className = 'toast-header bg-success text-white';
+            body.className = 'toast-body bg-success bg-opacity-25 text-white';
+        } else if (type === 'error') {
+            header.className = 'toast-header bg-danger text-white';
+            body.className = 'toast-body bg-danger bg-opacity-25 text-white';
+        } else if (type === 'warning') {
+            header.className = 'toast-header bg-warning text-dark';
+            body.className = 'toast-body bg-warning bg-opacity-25 text-dark';
+        } else {
+            header.className = 'toast-header bg-dark text-white';
+            body.className = 'toast-body bg-secondary text-white';
+        }
+        
+        toast.show();
+    }
+    
+    // Navigation
+    function showSection(id) {
+        document.querySelectorAll('.page-section').forEach(sec => {
+            sec.classList.remove('active');
+        });
+        document.getElementById(id).classList.add('active');
+        window.scrollTo(0, 0);
+        
+        // Load data for specific sections
+        if (id === 'notes') {
+            loadNotes();
+        } else if (id === 'doubts') {
+            loadDoubts();
+        } else if (id === 'dashboard') {
+            loadDashboardStats();
+        } else if (id === 'stats') {
+            loadPlatformStats();
+        }
+    }
+    
+    // Auth Functions
+    async function login() {
+    const email = document.getElementById('loginEmail').value;
+    const password = document.getElementById('loginPassword').value;
+    
+    console.log('🔄 Login attempt:', email);
+    
+    if (!email || !password) {
+        showToast('Error', 'Please fill in all fields', 'error');
+        return;
+    }
+    
+    // Disable button to prevent multiple clicks
+    const loginBtn = document.querySelector('#login button');
+    const originalText = loginBtn.innerHTML;
+    loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
+    loginBtn.disabled = true;
+    
+    try {
+        const response = await fetch('http://localhost:5000/api/auth/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+                email: email,
+                password: password
+            })
+        });
+        
+        console.log('📡 Response status:', response.status);
+        
+        const data = await response.json();
+        console.log('📦 Response data:', data);
+        
+        if (data.success) {
+            // Login successful
+            currentUser = { email: email };
+            document.getElementById('userEmail').textContent = email;
+            document.getElementById('userName').textContent = email.split('@')[0];
+            
+            // Update UI
+            document.getElementById('loginBtn').style.display = 'none';
+            document.getElementById('signupBtn').style.display = 'none';
+            
+            showToast('Success', 'Login successful! 🎉', 'success');
+            
+            // Small delay for better UX
+            setTimeout(() => {
+                showSection('dashboard');
+            }, 1000);
+            
+        } else {
+            // Login failed
+            showToast('Error', data.message || 'Invalid email or password', 'error');
+        }
+    } catch (error) {
+        console.error('❌ Login error:', error);
+        showToast('Error', 'Cannot connect to server. Make sure Flask is running.', 'error');
+    } finally {
+        // Re-enable button
+        loginBtn.innerHTML = originalText;
+        loginBtn.disabled = false;
+    }
+}
+    
+    async function signup() {
+        const name = document.getElementById('signupName').value;
+        const email = document.getElementById('signupEmail').value;
+        const password = document.getElementById('signupPassword').value;
+        const confirmPassword = document.getElementById('signupConfirmPassword').value;
+        
+        if (!name || !email || !password || !confirmPassword) {
+            showToast('Error', 'Please fill in all fields', 'error');
+            return;
+        }
+        
+        if (password !== confirmPassword) {
+            showToast('Error', 'Passwords do not match', 'error');
+            return;
+        }
+        
+        try {
+            const response = await fetch(`${API_BASE}/auth/signup`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, password })
+            });
+            
+            const data = await response.json();
+            
+            if (response.ok) {
+                showToast('Success', 'Account created successfully! Please login.', 'success');
+                showSection('login');
+                document.getElementById('loginEmail').value = email;
+                document.getElementById('loginPassword').value = password;
+            } else {
+                showToast('Error', data.message || 'Signup failed', 'error');
+            }
+        } catch (error) {
+            showToast('Error', 'Network error. Please try again.', 'error');
+        }
+    }
+    
+    function logout() {
+        currentUser = null;
+        document.getElementById('userEmail').textContent = '';
+        document.getElementById('loginBtn').style.display = 'block';
+        document.getElementById('signupBtn').style.display = 'block';
+        document.getElementById('notificationDropdown').style.display = 'none';
+        
+        showToast('Info', 'Logged out successfully', 'info');
+        showSection('home');
+    }
+    
+    // Notes Functions
+   async function uploadNote() {
+    const fileInput = document.getElementById('noteFile');
+    const description = document.getElementById('noteDescription')?.value || '';
+    const subject = document.getElementById('noteCategory')?.value || 'general';
+    
+    console.log('📤 Upload attempt...');
+    console.log('File:', fileInput.files[0]);
+    console.log('Description:', description);
+    console.log('Subject:', subject);
+    
+    if (!fileInput.files[0]) {
+        showToast('Error', 'Please select a file to upload', 'error');
+        return;
+    }
+    
+    // Show progress
+    const uploadBtn = document.getElementById('uploadBtn');
+    const originalText = uploadBtn.innerHTML;
+    uploadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading...';
+    uploadBtn.disabled = true;
+    
+    const progressBar = document.getElementById('uploadProgress');
+    if (progressBar) {
+        progressBar.style.display = 'block';
+        progressBar.querySelector('.progress-bar').style.width = '30%';
+    }
+    
+    try {
+        const formData = new FormData();
+        formData.append('file', fileInput.files[0]);
+        formData.append('description', description);
+        formData.append('subject', subject);
+        
+        console.log('📡 Sending request to /api/notes/upload');
+        
+        const response = await fetch('http://localhost:5000/api/notes/upload', {
+            method: 'POST',
+            body: formData
+            // Note: Don't set Content-Type header for FormData
+        });
+        
+        console.log('📦 Response status:', response.status);
+        
+        const data = await response.json();
+        console.log('📊 Response data:', data);
+        
+        if (data.success) {
+            showToast('Success', 'File uploaded successfully! ✅', 'success');
+            fileInput.value = '';
+            if (document.getElementById('noteDescription')) {
+                document.getElementById('noteDescription').value = '';
+            }
+            if (document.getElementById('noteCategory')) {
+                document.getElementById('noteCategory').value = '';
+            }
+            
+            if (progressBar) {
+                progressBar.querySelector('.progress-bar').style.width = '100%';
+            }
+            
+            // Load updated notes list
+            setTimeout(() => {
+                loadNotes();
+                if (progressBar) {
+                    progressBar.style.display = 'none';
+                    progressBar.querySelector('.progress-bar').style.width = '0%';
+                }
+            }, 1000);
+            
+        } else {
+            showToast('Error', data.message || 'Upload failed', 'error');
+            if (progressBar) {
+                progressBar.style.display = 'none';
+            }
+        }
+    } catch (error) {
+        console.error('❌ Upload error:', error);
+        showToast('Error', 'Network error. Please check console.', 'error');
+        if (progressBar) {
+            progressBar.style.display = 'none';
+        }
+    } finally {
+        // Reset button
+        uploadBtn.innerHTML = originalText;
+        uploadBtn.disabled = false;
+    }
+}
+    function getFileIcon(fileType) {
+    const iconMap = {
+        'pdf': 'pdf',
+        'doc': 'word',
+        'docx': 'word',
+        'txt': 'alt',
+        'jpg': 'image',
+        'jpeg': 'image',
+        'png': 'image',
+        'pptx': 'powerpoint',
+        'ppt': 'powerpoint',
+        'zip': 'archive',
+        'rar': 'archive',
+        'xls': 'excel',
+        'xlsx': 'excel',
+        'mp4': 'video',
+        'mp3': 'audio'
+    };
+    return iconMap[fileType.toLowerCase()] || 'file';
+}
+    async function loadNotes() {
+    try {
+        console.log('📚 Loading notes...');
+        const response = await fetch('http://localhost:5000/api/notes/files');
+        const data = await response.json();
+        
+        console.log('Notes data:', data);
+        
+        const notesList = document.getElementById('notesList');
+        if (!notesList) return;
+        
+        notesList.innerHTML = '';
+        
+        if (!data.success || !data.files || data.files.length === 0) {
+            notesList.innerHTML = `
+                <div class="text-center py-5">
+                    <i class="fas fa-folder-open fa-3x mb-3 opacity-50"></i>
+                    <h5>No notes found</h5>
+                    <p class="text-muted">Upload your first study material!</p>
+                </div>
+            `;
+            return;
+        }
+        
+        data.files.forEach((file) => {
+            const fileIcon = getFileIcon(file.type || 'file');
+            const fileItem = document.createElement('div');
+            fileItem.className = 'file-item mb-3 p-3 rounded';
+            fileItem.innerHTML = `
+                <div class="d-flex justify-content-between align-items-start">
+                    <div class="flex-grow-1">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="fas fa-file-${fileIcon} me-2 text-warning fa-lg"></i>
+                            <div>
+                                <h6 class="mb-0">${file.name}</h6>
+                                <small class="text-muted">
+                                    <i class="fas fa-calendar me-1"></i> ${file.uploaded}
+                                </small>
+                            </div>
+                        </div>
+                        
+                        ${file.description ? `<p class="small mb-2">${file.description}</p>` : ''}
+                        
+                        <div class="d-flex gap-2 flex-wrap">
+                            <span class="badge bg-dark">
+                                <i class="fas fa-tag me-1"></i> ${file.subject}
+                            </span>
+                            <span class="badge bg-secondary">
+                                <i class="fas fa-hdd me-1"></i> ${file.size}
+                            </span>
+                            <span class="badge bg-info">
+                                ${file.type.toUpperCase()}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-sm btn-outline-light" 
+                                onclick="downloadNote('${file.name}')" 
+                                title="Download">
+                            <i class="fas fa-download"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger" 
+                                onclick="deleteNote('${file.name}')" 
+                                title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            notesList.appendChild(fileItem);
+        });
+        
+        // Update count
+        if (document.getElementById('notesCount')) {
+            document.getElementById('notesCount').textContent = `${data.count} files`;
+        }
+        
+        console.log(`✅ Loaded ${data.files.length} notes`);
+        
+    } catch (error) {
+        console.error('❌ Error loading notes:', error);
+        showToast('Error', 'Failed to load notes', 'error');
+    }
+  }
+    async function downloadNote(filename) {
+        try {
+            window.open(`${API_BASE}/notes/download/${filename}`, '_blank');
+            showToast('Info', `Downloading ${filename}...`, 'info');
+        } catch (error) {
+            showToast('Error', 'Failed to download file', 'error');
+        }
+    }
+    
+    async function deleteNote(filename) {
+        if (!confirm(`Are you sure you want to delete "${filename}"?`)) {
+            return;
+        }
+        
+        try {
+            const response = await fetch(`${API_BASE}/notes/delete/${filename}`, {
+                method: 'DELETE'
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                showToast('Success', 'File deleted successfully', 'success');
+                loadNotes();
+            } else {
+                showToast('Error', data.message || 'Delete failed', 'error');
+            }
+        } catch (error) {
+            showToast('Error', 'Network error', 'error');
+        }
+    }
+    
+    function refreshNotes() {
+        showToast('Info', 'Refreshing notes...', 'info');
+        loadNotes();
+    }
+    
+    // Doubts Functions
+    async function submitDoubt() {
+        const title = document.getElementById('doubtTitle')?.value || '';
+        const question = document.getElementById('doubtText')?.value || '';
+        const subject = document.getElementById('doubtSubject')?.value || '';
+        const email = currentUser?.email || 'anonymous@student.com';
+        
+        if (!question.trim()) {
+            showToast('Error', 'Please enter your doubt/question', 'error');
+            return;
+        }
+        
+        try {
+            const response = await fetch(`${API_BASE}/doubts/submit`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    title: title || "Untitled Doubt",
+                    question: question,
+                    subject: subject,
+                    email: email
+                })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                showToast('Success', 'Doubt submitted successfully! It will be answered soon.', 'success');
+                if (document.getElementById('doubtTitle')) {
+                    document.getElementById('doubtTitle').value = '';
+                }
+                if (document.getElementById('doubtText')) {
+                    document.getElementById('doubtText').value = '';
+                }
+                if (document.getElementById('doubtSubject')) {
+                    document.getElementById('doubtSubject').value = '';
+                }
+                loadDoubts();
+            } else {
+                showToast('Error', data.message || 'Submission failed', 'error');
+            }
+        } catch (error) {
+            showToast('Error', 'Network error. Please try again.', 'error');
+        }
+    }
+    
+    async function loadDoubts() {
+        try {
+            const response = await fetch(`${API_BASE}/doubts/list`);
+            const data = await response.json();
+            
+            const doubtsList = document.getElementById('doubtsList');
+            if (!doubtsList) return;
+            
+            doubtsList.innerHTML = '';
+            
+            if (!data.success || !data.doubts || data.doubts.length === 0) {
+                doubtsList.innerHTML = `
+                    <div class="text-center py-5">
+                        <i class="fas fa-comments fa-3x mb-3 opacity-50"></i>
+                        <h5>No doubts yet</h5>
+                        <p class="text-muted">Be the first to ask a question!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            doubtsData = data.doubts;
+            
+            data.doubts.forEach(doubt => {
+                const statusBadge = getDoubtStatusBadge(doubt.status);
+                const doubtItem = document.createElement('div');
+                doubtItem.className = 'mb-4 p-3 rounded answer-card';
+                doubtItem.innerHTML = `
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h6 class="fw-bold mb-0">${doubt.title}</h6>
+                        <span class="badge ${statusBadge} status-badge">${doubt.status}</span>
+                    </div>
+                    <p class="mb-2">${doubt.question}</p>
+                    <div class="small text-muted mb-3">
+                        <i class="fas fa-user me-1"></i> ${doubt.student_email?.split('@')[0] || 'Anonymous'} 
+                        • <i class="fas fa-clock ms-2 me-1"></i> ${doubt.created_at}
+                        ${doubt.subject ? `• <i class="fas fa-tag ms-2 me-1"></i> ${doubt.subject}` : ''}
+                    </div>
+                    
+                    ${doubt.answers && doubt.answers.length > 0 ? `
+                        <div class="answers mt-3">
+                            <h6 class="text-warning"><i class="fas fa-reply me-1"></i> Answers (${doubt.answers.length}):</h6>
+                            ${doubt.answers.map(answer => `
+                                <div class="bg-dark bg-opacity-50 p-2 rounded mb-2">
+                                    <div class="small">
+                                        <strong>${answer.answered_by || 'Teacher'}</strong> 
+                                        <span class="text-muted ms-2">${answer.answered_at}</span>
+                                    </div>
+                                    <div class="mt-1">${answer.answer}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : '<div class="text-muted small"><i class="fas fa-clock me-1"></i> Waiting for answer...</div>'}
+                `;
+                doubtsList.appendChild(doubtItem);
+            });
+            
+            // Update counts
+            if (document.getElementById('doubtsCount')) {
+                document.getElementById('doubtsCount').textContent = `${data.count || data.doubts.length} doubts`;
+            }
+            if (document.getElementById('statsDoubts')) {
+                document.getElementById('statsDoubts').textContent = data.count || data.doubts.length;
+            }
+            
+            // Calculate resolved doubts
+            const resolvedCount = data.doubts.filter(d => d.status === 'resolved' || d.status === 'answered').length;
+            if (document.getElementById('statsResolved')) {
+                document.getElementById('statsResolved').textContent = resolvedCount;
+            }
+            
+        } catch (error) {
+            console.error('Error loading doubts:', error);
+            showToast('Error', 'Failed to load doubts', 'error');
+        }
+    }
+    
+    // Dashboard Functions
+    async function loadDashboardStats() {
+        // Simulate loading stats
+        setTimeout(() => {
+            if (document.getElementById('statsNotes')) {
+                document.getElementById('statsNotes').textContent = notesData.length;
+            }
+            if (document.getElementById('statsDoubts')) {
+                document.getElementById('statsDoubts').textContent = doubtsData.length;
+            }
+            if (document.getElementById('statsUsers')) {
+                document.getElementById('statsUsers').textContent = currentUser ? '1' : '0';
+            }
+        }, 500);
+    }
+    
+    async function loadPlatformStats() {
+        // Load platform-wide statistics
+        setTimeout(() => {
+            document.getElementById('totalNotes').textContent = notesData.length;
+            document.getElementById('totalDoubts').textContent = doubtsData.length;
+            
+            const resolvedCount = doubtsData.filter(d => d.status === 'resolved' || d.status === 'answered').length;
+            document.getElementById('resolvedDoubts').textContent = resolvedCount;
+            
+            document.getElementById('activeUsers').textContent = currentUser ? '1' : '0';
+        }, 500);
+    }
+    
+    // Helper Functions
+    function getFileIcon(fileType) {
+        const iconMap = {
+            'pdf': 'pdf',
+            'doc': 'word',
+            'docx': 'word',
+            'txt': 'alt',
+            'jpg': 'image',
+            'jpeg': 'image',
+            'png': 'image',
+            'pptx': 'powerpoint',
+            'zip': 'archive',
+            'file': 'file'
+        };
+        return iconMap[fileType.toLowerCase()] || 'file';
+    }
+    
+    function getDoubtStatusBadge(status) {
+        const badgeMap = {
+            'pending': 'bg-warning',
+            'answered': 'bg-success',
+            'resolved': 'bg-info',
+            'closed': 'bg-secondary'
+        };
+        return badgeMap[status] || 'bg-dark';
+    }
+    
+    function showForgotPassword() {
+        showToast('Info', 'Password reset feature coming soon!', 'info');
+    }
+    
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+        // Check if user is already logged in (from localStorage)
+        const savedUser = localStorage.getItem('studentHelpDeskUser');
+        if (savedUser) {
+            currentUser = JSON.parse(savedUser);
+            document.getElementById('userEmail').textContent = currentUser.email;
+            document.getElementById('userName').textContent = currentUser.email.split('@')[0];
+            document.getElementById('loginBtn').style.display = 'none';
+            document.getElementById('signupBtn').style.display = 'none';
+            document.getElementById('notificationDropdown').style.display = 'block';
+        }
+        
+        // Load initial data
+        loadNotes();
+        loadDoubts();
+        
+        // Show welcome message
+        setTimeout(() => {
+            showToast('Welcome!', 'Student Help Desk Portal is ready.', 'info');
+        }, 1000);
+    });
+    
+    // Save user to localStorage on login
+    function saveUserToStorage(user) {
+        localStorage.setItem('studentHelpDeskUser', JSON.stringify(user));
+    }
+</script>
+</body>
+</html>
